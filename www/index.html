@@ -8,17 +8,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>تحدي التوفير | الحصالة الذكية</title>
 
-    <!-- PWA Manifest Link -->
     <link id="pwa-manifest" rel="manifest" href="">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <script>
+        /* إعداد الخطوط المخصصة لمكتبة Tailwind CSS */
         tailwind.config = {
             theme: {
                 extend: {
@@ -33,22 +31,22 @@
     </script>
 
     <style>
-        /* Theme Variables: Midnight (Default), Light, and Engraved Wood */
+        /* متغيرات المظاهر الثلاثة (ليلي، نهاري، خشبي) لضمان ثبات الألوان في كافة الأوضاع */
         :root, [data-theme="midnight"] {
             --bg-outer: #050811;
             --bg-app: #0B1120;
-            --bg-card: rgba(30, 41, 59, 0.78);
+            --bg-card: rgba(30, 41, 59, 0.85);
             --bg-card-solid: #1E293B;
             --bg-cell: rgba(30, 41, 59, 0.96);
             --bg-cell-hover: rgba(51, 65, 85, 0.96);
-            --border-subtle: rgba(245, 158, 11, 0.22);
-            --border-card: rgba(255, 255, 255, 0.1);
+            --border-subtle: rgba(245, 158, 11, 0.24);
+            --border-card: rgba(255, 255, 255, 0.11);
             --text-primary: #F8FAFC;
             --text-secondary: #94A3B8;
             --accent-primary: #F59E0B;
             --accent-secondary: #10B981;
             --accent-glow: rgba(245, 158, 11, 0.25);
-            --nav-bg: rgba(15, 23, 42, 0.95);
+            --nav-bg: rgba(15, 23, 42, 0.97);
             --cell-text: #F1F5F9;
             --wood-texture: none;
         }
@@ -56,18 +54,18 @@
         [data-theme="light"] {
             --bg-outer: #E2E8F0;
             --bg-app: #F8FAFC;
-            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-card: rgba(255, 255, 255, 0.96);
             --bg-card-solid: #FFFFFF;
             --bg-cell: #FFFFFF;
             --bg-cell-hover: #F1F5F9;
             --border-subtle: #CBD5E1;
-            --border-card: rgba(15, 23, 42, 0.08);
+            --border-card: rgba(15, 23, 42, 0.09);
             --text-primary: #0F172A;
             --text-secondary: #64748B;
             --accent-primary: #2563EB;
             --accent-secondary: #10B981;
             --accent-glow: rgba(37, 99, 235, 0.15);
-            --nav-bg: rgba(255, 255, 255, 0.96);
+            --nav-bg: rgba(255, 255, 255, 0.97);
             --cell-text: #1E293B;
             --wood-texture: none;
         }
@@ -75,22 +73,23 @@
         [data-theme="wood"] {
             --bg-outer: #2A1608;
             --bg-app: #E8C794;
-            --bg-card: rgba(214, 155, 76, 0.94);
+            --bg-card: rgba(214, 155, 76, 0.95);
             --bg-card-solid: #D69B4C;
-            --bg-cell: rgba(255, 243, 220, 0.42);
-            --bg-cell-hover: rgba(255, 243, 220, 0.7);
-            --border-subtle: rgba(78, 42, 16, 0.38);
-            --border-card: rgba(78, 42, 16, 0.45);
+            --bg-cell: rgba(255, 243, 220, 0.45);
+            --bg-cell-hover: rgba(255, 243, 220, 0.72);
+            --border-subtle: rgba(78, 42, 16, 0.4);
+            --border-card: rgba(78, 42, 16, 0.48);
             --text-primary: #3A1C07;
             --text-secondary: #5C3112;
             --accent-primary: #7C2D12;
             --accent-secondary: #15803D;
             --accent-glow: rgba(124, 45, 18, 0.25);
-            --nav-bg: rgba(62, 33, 13, 0.96);
+            --nav-bg: rgba(62, 33, 13, 0.97);
             --cell-text: #3A1C07;
             --wood-texture: repeating-linear-gradient(90deg, rgba(92, 51, 18, 0.04) 0px, rgba(92, 51, 18, 0.04) 2px, transparent 2px, transparent 9px);
         }
 
+        /* قواعد أساسية صريحة لضمان استقرار الاتجاه والخطوط في WebView وبدون إنترنت */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -98,29 +97,48 @@
 
         html, body {
             direction: rtl;
+            text-align: right;
         }
 
         body {
-            font-family: 'Cairo', 'Tajawal', sans-serif;
+            font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-outer);
             color: var(--text-primary);
             margin: 0;
             padding: 0;
             overflow-x: hidden;
             user-select: none;
+            -webkit-user-select: none;
         }
 
+        /* تثبيت سلوك الأزرار والحقول داخل WebView أندرويد لتجنب أي أنماط افتراضية غريبة */
         button, input, select {
             font-family: inherit;
+            color: inherit;
+            direction: inherit;
+        }
+
+        button {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: transparent;
+            border: 0;
+            margin: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.25;
         }
 
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
 
-        /* Mobile App Container Shell */
         .app-shell {
             max-width: 480px;
+            width: 100%;
             min-height: 100vh;
             margin: 0 auto;
             background-color: var(--bg-app);
@@ -145,12 +163,43 @@
         }
 
         .glass-card {
-            background: var(--bg-card);
+            background-color: var(--bg-card);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-card);
+            color: var(--text-primary);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
+        }
+
+        /* أنماط صريحة للأزرار الرئيسية والثانوية لضمان وضوحها وألوانها في كافة المظاهر وWebView */
+        .btn-primary-amber {
+            background-image: linear-gradient(to left, #F59E0B, #F97316);
+            background-color: #F59E0B;
+            color: #090D16;
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.28);
+        }
+
+        .btn-primary-amber:hover {
+            background-image: linear-gradient(to left, #FBBF24, #FB923C);
+        }
+
+        .btn-emerald-solid {
+            background-color: #10B981;
+            color: #022C22;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.28);
+        }
+
+        .btn-emerald-solid:hover {
+            background-color: #34D399;
+        }
+
+        .btn-subtle-surface {
+            background-color: rgba(148, 163, 184, 0.14);
+            color: var(--text-primary);
+            border: 1px solid var(--border-card);
         }
 
         [data-theme="wood"] .wood-engraved-box {
@@ -164,21 +213,23 @@
             text-shadow: 0 1px 0 rgba(255, 228, 181, 0.5);
         }
 
-        /* Savings Grid Layout */
+        /* شبكة الحصالة 5 أعمدة ثابتة */
         #savingsGrid {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 8px;
+            width: 100%;
         }
 
         .saving-cell {
-            background: var(--bg-cell);
+            background-color: var(--bg-cell);
             border: 1.5px solid var(--border-subtle);
             color: var(--cell-text);
             transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
             position: relative;
             overflow: hidden;
             min-height: 62px;
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -191,24 +242,26 @@
         }
 
         .saving-cell.completed {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(5, 150, 105, 0.34)) !important;
-            border-color: #10B981 !important;
-            color: #34D399 !important;
+            background-color: rgba(16, 185, 129, 0.24);
+            background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(5, 150, 105, 0.34));
+            border-color: #10B981;
+            color: #34D399;
         }
 
         [data-theme="light"] .saving-cell.completed {
-            background: linear-gradient(135deg, #DCFCE7, #BBF7D0) !important;
-            color: #047857 !important;
-            border-color: #10B981 !important;
+            background-color: #DCFCE7;
+            background-image: linear-gradient(135deg, #DCFCE7, #BBF7D0);
+            color: #047857;
+            border-color: #10B981;
         }
 
         [data-theme="wood"] .saving-cell.completed {
-            background: rgba(62, 33, 13, 0.22) !important;
-            border-color: #3e1d06 !important;
-            color: rgba(58, 28, 7, 0.65) !important;
+            background-color: rgba(62, 33, 13, 0.22);
+            background-image: none;
+            border-color: #3e1d06;
+            color: rgba(58, 28, 7, 0.65);
         }
 
-        /* Wood Engraved Cross Strike Effect */
         [data-theme="wood"] .saving-cell.completed::before,
         [data-theme="wood"] .saving-cell.completed::after {
             content: '';
@@ -217,7 +270,7 @@
             left: 12%;
             width: 76%;
             height: 3.5px;
-            background: #1c1917;
+            background-color: #1c1917;
             border-radius: 99px;
             pointer-events: none;
         }
@@ -229,15 +282,15 @@
         }
 
         .filter-pill.active-filter-pill {
-            background-color: #F59E0B !important;
-            color: #090D16 !important;
-            border-color: #F59E0B !important;
+            background-color: #F59E0B;
+            color: #090D16;
+            border-color: #F59E0B;
         }
 
         .denom-chip.active-denom {
-            background-color: #10B981 !important;
-            color: #022C22 !important;
-            border-color: #10B981 !important;
+            background-color: #F59E0B;
+            color: #090D16;
+            border-color: #F59E0B;
         }
 
         @keyframes pulseRing {
@@ -247,8 +300,8 @@
         }
         .cell-highlighted {
             animation: pulseRing 1.15s infinite;
-            border: 2.5px solid #F59E0B !important;
-            background: rgba(245, 158, 11, 0.25) !important;
+            border: 2.5px solid #F59E0B;
+            background-color: rgba(245, 158, 11, 0.25);
             z-index: 10;
         }
 
@@ -261,7 +314,7 @@
         }
 
         .bottom-nav {
-            background: var(--nav-bg);
+            background-color: var(--nav-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-top: 1px solid var(--border-card);
@@ -270,6 +323,11 @@
 
         [data-theme="wood"] .bottom-nav {
             color: #FDE68A;
+        }
+
+        .nav-btn.active-nav {
+            color: #FBBF24;
+            opacity: 1;
         }
 
         .tab-view {
@@ -290,16 +348,23 @@
             transform: rotate(-90deg);
             transform-origin: 50% 50%;
         }
+
+        .modal-card {
+            background-color: var(--bg-card-solid);
+            color: var(--text-primary);
+            border: 1px solid var(--border-card);
+        }
     </style>
 </head>
 <body data-theme="midnight">
 
-    <!-- Celebration Confetti Canvas -->
+    <!-- لوحة الاحتفال بالمعالم -->
     <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
+    <!-- الحاوية الرئيسية للتطبيق -->
     <div class="app-shell">
 
-        <!-- App Header -->
+        <!-- الهيدر العلوي -->
         <header class="px-4 pt-4 pb-3 flex items-center justify-between sticky top-0 z-30 backdrop-blur-md border-b border-white/5">
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black text-xl">
@@ -321,23 +386,23 @@
             </div>
 
             <div class="flex items-center gap-1.5">
-                <button type="button" onclick="toggleSound()" id="soundToggleBtn" title="الصوت" class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-sm active:scale-90 transition">
+                <button type="button" onclick="toggleSound()" id="soundToggleBtn" title="الصوت" class="w-9 h-9 rounded-xl glass-card text-sm active:scale-90 transition">
                     🔊
                 </button>
-                <button type="button" onclick="cycleTheme()" id="themeCycleBtn" title="تغيير المظهر" class="px-2.5 h-9 rounded-xl glass-card flex items-center gap-1 text-xs font-bold active:scale-90 transition">
+                <button type="button" onclick="cycleTheme()" id="themeCycleBtn" title="تغيير المظهر" class="px-2.5 h-9 rounded-xl glass-card gap-1 text-xs font-bold active:scale-90 transition">
                     <span id="themeIcon">🌙</span>
                     <span id="themeNameShort" class="hidden sm:inline">ليلي</span>
                 </button>
-                <button type="button" onclick="switchTab('challenges')" title="إدارة التحديات" class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-sm active:scale-90 transition">
+                <button type="button" onclick="switchTab('challenges')" title="إدارة التحديات" class="w-9 h-9 rounded-xl glass-card text-sm active:scale-90 transition">
                     🎯
                 </button>
             </div>
         </header>
 
-        <!-- Main Scrollable Content -->
+        <!-- المحتوى الرئيسي للتبويبات -->
         <main class="flex-1 overflow-y-auto px-4 pt-3 pb-24 space-y-4">
 
-            <!-- TAB 1: HOME (PIGGY BANK GRID) -->
+            <!-- 1. تبويب الحصالة -->
             <section id="tab-home" class="tab-view active space-y-4">
                 <div class="glass-card wood-engraved-box rounded-3xl p-4 relative overflow-hidden">
                     <div id="woodCoinSlot" class="hidden w-28 h-2.5 bg-stone-950 rounded-full mx-auto mb-3 shadow-inner border-b border-amber-200/30"></div>
@@ -390,43 +455,43 @@
                     </div>
                 </div>
 
-                <!-- Action Toolbar: Smart Suggestion, Denominations Editor & Deposit Mode -->
+                <!-- أزرار التحكم السريع في الحصالة -->
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="suggestSmartCell()" class="flex-1 py-2.5 px-3 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-1.5 active:scale-95 transition">
+                    <button type="button" onclick="suggestSmartCell()" class="btn-primary-amber flex-1 py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm gap-1.5 active:scale-95 transition">
                         <span>🎲</span>
                         <span>اقتراح ذكي لليوم</span>
                     </button>
 
-                    <button type="button" onclick="openEditDenominationsModal()" title="تغيير فئات التوفير (10، 20، 50، 100، 200)" class="py-2.5 px-3 rounded-2xl glass-card text-xs font-bold flex items-center gap-1.5 active:scale-95 transition border border-amber-500/25">
+                    <button type="button" onclick="openEditDenominationsModal()" title="تغيير فئات التوفير" class="py-2.5 px-3 rounded-2xl glass-card text-xs font-bold gap-1.5 active:scale-95 transition">
                         <span>💱</span>
                         <span>الفئات</span>
                     </button>
 
-                    <button type="button" onclick="toggleInstantMode()" id="instantModeBtn" title="تبديل الإيداع بضغطة واحدة أو بنافذة تأكيد" class="py-2.5 px-3 rounded-2xl glass-card text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                    <button type="button" onclick="toggleInstantMode()" id="instantModeBtn" title="تبديل الإيداع بضغطة واحدة أو بنافذة تأكيد" class="py-2.5 px-3 rounded-2xl glass-card text-xs font-bold gap-1.5 active:scale-95 transition">
                         <span id="instantModeIcon">📝</span>
-                        <span id="instantModeLabel">تأكيد</span>
+                        <span id="instantModeLabel">تأكيد ذكي</span>
                     </button>
                 </div>
 
-                <!-- Dynamic Filter Pills -->
+                <!-- شريط الفلاتر الديناميكي -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="filterPillsContainer"></div>
 
-                <!-- Wood Theme Title Banner -->
+                <!-- عنوان الحصالة الخشبية -->
                 <div id="woodHeaderTitle" class="hidden text-center py-1">
                     <span class="font-amiri text-2xl font-bold laser-text">تحدي التوفير • <span id="woodOwnerBanner">لارين</span></span>
                 </div>
 
-                <!-- Interactive Grid -->
+                <!-- شبكة الخانات -->
                 <div id="savingsGrid" class="grid grid-cols-5 gap-2"></div>
 
-                <!-- Empty Filter State -->
+                <!-- حالة الفراغ عند عدم تطابق الفلتر -->
                 <div id="emptyFilterState" class="hidden text-center py-10 glass-card rounded-3xl">
                     <span class="text-3xl block mb-2">🔍</span>
                     <p class="text-sm font-bold opacity-80">لا توجد خانات تطابق هذا التصنيف حالياً</p>
                 </div>
             </section>
 
-            <!-- TAB 2: ANALYTICS & HISTORY -->
+            <!-- 2. تبويب السجل والإحصاء -->
             <section id="tab-analytics" class="tab-view space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-black">تحليل الأداء والسجل</h2>
@@ -479,11 +544,11 @@
                 </div>
             </section>
 
-            <!-- TAB 3: CHALLENGES & BADGES -->
+            <!-- 3. تبويب التحديات -->
             <section id="tab-challenges" class="tab-view space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-black">التحديات والحصالات</h2>
-                    <button type="button" onclick="openNewChallengeModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md transition">
+                    <button type="button" onclick="openNewChallengeModal()" class="btn-emerald-solid px-3 py-1.5 rounded-xl font-extrabold text-xs transition">
                         + تحدي جديد
                     </button>
                 </div>
@@ -498,7 +563,7 @@
                 </div>
             </section>
 
-            <!-- TAB 4: EXPORT & BACKUP -->
+            <!-- 4. تبويب التطبيق و APK -->
             <section id="tab-export" class="tab-view space-y-4">
                 <h2 class="text-lg font-black">التطبيق والنسخ الاحتياطي</h2>
 
@@ -507,7 +572,7 @@
                         <h3 class="text-sm font-extrabold flex items-center gap-1.5">
                             <span>🖼️</span> بطاقة إنجازك للمشاركة
                         </h3>
-                        <button type="button" onclick="generateAndDownloadShareCard()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+                        <button type="button" onclick="generateAndDownloadShareCard()" class="btn-primary-amber px-3 py-1.5 rounded-xl font-extrabold text-xs transition">
                             ⬇️ حفظ الصورة
                         </button>
                     </div>
@@ -534,7 +599,7 @@
                         <p class="opacity-85">قم بتحميل ملف التطبيق بالزر أدناه، ثم استخدمه في <strong>Android Studio</strong> داخل مجلد <code>assets/index.html</code> لبناء ملف APK.</p>
                     </div>
 
-                    <button type="button" onclick="downloadStandaloneHTML()" class="w-full py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg active:scale-95 transition">
+                    <button type="button" onclick="downloadStandaloneHTML()" class="btn-primary-amber w-full py-3 rounded-2xl font-black text-xs sm:text-sm active:scale-95 transition">
                         📦 تحميل حزمة التطبيق (index.html)
                     </button>
                 </div>
@@ -545,7 +610,7 @@
                         <button type="button" onclick="exportBackupJSON()" class="py-2.5 px-3 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 font-bold text-xs">
                             ⬇️ تصدير نسخة JSON
                         </button>
-                        <label class="py-2.5 px-3 rounded-xl bg-purple-500/15 text-purple-400 border border-purple-500/30 font-bold text-xs text-center cursor-pointer">
+                        <label class="py-2.5 px-3 rounded-xl bg-purple-500/15 text-purple-400 border border-purple-500/30 font-bold text-xs flex items-center justify-center cursor-pointer">
                             ⬆️ استعادة نسخة
                             <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
                         </label>
@@ -557,30 +622,30 @@
             </section>
         </main>
 
-        <!-- Bottom Navigation Bar -->
+        <!-- شريط التنقل السفلي -->
         <nav class="bottom-nav fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto z-30 px-2 py-2 flex items-center justify-around">
-            <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn active-nav flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl text-amber-400 transition">
+            <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn active-nav flex-col gap-0.5 px-3 py-1 rounded-2xl transition">
                 <span class="text-xl">🪙</span>
                 <span class="text-[10px] font-extrabold">الحصالة</span>
             </button>
-            <button type="button" onclick="switchTab('analytics')" id="nav-analytics" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
+            <button type="button" onclick="switchTab('analytics')" id="nav-analytics" class="nav-btn flex-col gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
                 <span class="text-xl">📊</span>
                 <span class="text-[10px] font-extrabold">السجل والإحصاء</span>
             </button>
-            <button type="button" onclick="switchTab('challenges')" id="nav-challenges" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
+            <button type="button" onclick="switchTab('challenges')" id="nav-challenges" class="nav-btn flex-col gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
                 <span class="text-xl">🎯</span>
                 <span class="text-[10px] font-extrabold">التحديات</span>
             </button>
-            <button type="button" onclick="switchTab('export')" id="nav-export" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
+            <button type="button" onclick="switchTab('export')" id="nav-export" class="nav-btn flex-col gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
                 <span class="text-xl">📲</span>
                 <span class="text-[10px] font-extrabold">التطبيق و APK</span>
             </button>
         </nav>
     </div>
 
-    <!-- MODAL: Confirm Deposit -->
+    <!-- نافذة تأكيد الإيداع الجديد -->
     <div id="depositModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-white/10" style="background: var(--bg-card-solid); color: var(--text-primary);">
+        <div class="modal-card w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
             <div class="w-12 h-1.5 bg-current/20 rounded-full mx-auto mb-4 sm:hidden"></div>
             <div class="text-center mb-4">
                 <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-extrabold mb-2">
@@ -604,19 +669,19 @@
             </div>
 
             <div class="flex gap-2">
-                <button type="button" onclick="confirmCellDeposit()" class="flex-1 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition">
+                <button type="button" onclick="confirmCellDeposit()" class="btn-emerald-solid flex-1 py-3.5 rounded-2xl font-black text-sm transition">
                     ✓ تأكيد الإيداع وشطب الخانة
                 </button>
-                <button type="button" onclick="closeModal('depositModal')" class="px-5 py-3.5 rounded-2xl bg-current/10 font-bold text-sm">
+                <button type="button" onclick="closeModal('depositModal')" class="btn-subtle-surface px-5 py-3.5 rounded-2xl font-bold text-sm">
                     إلغاء
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: Completed Cell Details & Edit Date -->
+    <!-- نافذة تفاصيل وتعديل خانة مكتملة -->
     <div id="cellDetailsModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-white/10" style="background: var(--bg-card-solid); color: var(--text-primary);">
+        <div class="modal-card w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
             <div class="w-12 h-1.5 bg-current/20 rounded-full mx-auto mb-4 sm:hidden"></div>
             <div class="flex items-center justify-between mb-3">
                 <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-extrabold">
@@ -638,7 +703,7 @@
                     <label class="block text-xs font-bold opacity-75 mb-1">📅 تعديل تاريخ ووقت الإدخار:</label>
                     <div class="flex gap-2">
                         <input type="datetime-local" id="detailEditDateTime" class="flex-1 px-3 py-2.5 rounded-xl bg-black/15 border border-current/15 text-xs font-bold focus:outline-none focus:border-amber-500" dir="ltr">
-                        <button type="button" onclick="saveUpdatedCellDate()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+                        <button type="button" onclick="saveUpdatedCellDate()" class="btn-primary-amber px-4 py-2.5 rounded-xl font-extrabold text-xs transition">
                             حفظ التاريخ
                         </button>
                     </div>
@@ -649,16 +714,16 @@
                 <button type="button" onclick="uncheckActiveDetailCell()" class="flex-1 py-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 font-extrabold text-xs sm:text-sm transition">
                     ↩️ إلغاء الشطب / استرجاع الخانة
                 </button>
-                <button type="button" onclick="closeModal('cellDetailsModal')" class="px-5 py-3 rounded-2xl bg-current/10 font-bold text-xs sm:text-sm">
+                <button type="button" onclick="closeModal('cellDetailsModal')" class="btn-subtle-surface px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm">
                     إغلاق
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: Create New Challenge with Flexible Denominations (10, 20, 50, 100, 200) -->
+    <!-- نافذة إنشاء تحدٍ جديد -->
     <div id="newChallengeModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-[440px] rounded-3xl p-6 shadow-2xl border border-white/10 max-h-[90vh] overflow-y-auto" style="background: var(--bg-card-solid); color: var(--text-primary);">
+        <div class="modal-card w-full max-w-[440px] rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center pb-3 mb-4 border-b border-current/10">
                 <h3 class="text-base font-black">🎯 إنشاء تحدي توفير جديد</h3>
                 <button type="button" onclick="closeModal('newChallengeModal')" class="text-2xl opacity-60 hover:opacity-100 leading-none">&times;</button>
@@ -701,17 +766,17 @@
                     <input type="number" id="newChTarget" value="10000" min="100" step="10" class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border border-current/15 font-extrabold tabular-nums focus:outline-none">
                 </div>
 
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label class="text-xs font-bold opacity-75">اختر الفئات التي يمكنك تحويشها:</label>
-                        <span class="text-[10px] text-emerald-400 font-bold">اختر فئة واحدة أو أكثر</span>
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold opacity-85">اختر الفئات التي يمكنك تحويشها:</span>
+                        <span class="text-[10px] font-black text-amber-400">10 • 20 • 50 • 100 • 200</span>
                     </div>
                     <div class="grid grid-cols-5 gap-1.5" id="newChallengeDenomSelector">
-                        <button type="button" data-denom="10" onclick="toggleDenomChip('new', 10)" class="denom-chip active-denom py-2 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">10</button>
-                        <button type="button" data-denom="20" onclick="toggleDenomChip('new', 20)" class="denom-chip active-denom py-2 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">20</button>
-                        <button type="button" data-denom="50" onclick="toggleDenomChip('new', 50)" class="denom-chip active-denom py-2 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">50</button>
-                        <button type="button" data-denom="100" onclick="toggleDenomChip('new', 100)" class="denom-chip active-denom py-2 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">100</button>
-                        <button type="button" data-denom="200" onclick="toggleDenomChip('new', 200)" class="denom-chip active-denom py-2 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">200</button>
+                        <button type="button" data-denom="10" onclick="toggleDenomChip('new', 10)" class="denom-chip active-denom py-2 rounded-xl border border-amber-500/30 bg-black/20 font-black text-xs tabular-nums transition">10</button>
+                        <button type="button" data-denom="20" onclick="toggleDenomChip('new', 20)" class="denom-chip active-denom py-2 rounded-xl border border-amber-500/30 bg-black/20 font-black text-xs tabular-nums transition">20</button>
+                        <button type="button" data-denom="50" onclick="toggleDenomChip('new', 50)" class="denom-chip active-denom py-2 rounded-xl border border-amber-500/30 bg-black/20 font-black text-xs tabular-nums transition">50</button>
+                        <button type="button" data-denom="100" onclick="toggleDenomChip('new', 100)" class="denom-chip active-denom py-2 rounded-xl border border-amber-500/30 bg-black/20 font-black text-xs tabular-nums transition">100</button>
+                        <button type="button" data-denom="200" onclick="toggleDenomChip('new', 200)" class="denom-chip active-denom py-2 rounded-xl border border-amber-500/30 bg-black/20 font-black text-xs tabular-nums transition">200</button>
                     </div>
                 </div>
 
@@ -724,30 +789,30 @@
                 </div>
             </div>
 
-            <button type="button" onclick="createNewChallenge()" class="mt-5 w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">
+            <button type="button" onclick="createNewChallenge()" class="btn-emerald-solid mt-5 w-full py-3.5 rounded-2xl font-black text-sm transition">
                 إنشاء وبدء التحدي 🚀
             </button>
         </div>
     </div>
 
-    <!-- MODAL: Edit Denominations for Active Challenge -->
+    <!-- نافذة تعديل فئات التحدي الحالي -->
     <div id="editDenominationsModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-[420px] rounded-3xl p-6 shadow-2xl border border-white/10" style="background: var(--bg-card-solid); color: var(--text-primary);">
+        <div class="modal-card w-full max-w-[420px] rounded-3xl p-6 shadow-2xl">
             <div class="flex justify-between items-center pb-3 mb-4 border-b border-current/10">
                 <h3 class="text-base font-black">💱 تعديل فئات التوفير</h3>
                 <button type="button" onclick="closeModal('editDenominationsModal')" class="text-2xl opacity-60 hover:opacity-100 leading-none">&times;</button>
             </div>
 
             <p class="text-xs opacity-75 mb-3 leading-relaxed">
-                اختر الفئات التي تناسبك الآن (10، 20، 50، 100، 200). سيتم إعادة توزيع الخانات على نفس الهدف الحالي.
+                حدد الفئات التي يمكنك تحويشها الآن (10، 20، 50، 100، 200) وسيتم إعادة توزيع الخانات تلقائياً على الهدف الحالي.
             </p>
 
             <div class="grid grid-cols-5 gap-1.5 mb-4" id="editChallengeDenomSelector">
-                <button type="button" data-denom="10" onclick="toggleDenomChip('edit', 10)" class="denom-chip py-2.5 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">10</button>
-                <button type="button" data-denom="20" onclick="toggleDenomChip('edit', 20)" class="denom-chip py-2.5 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">20</button>
-                <button type="button" data-denom="50" onclick="toggleDenomChip('edit', 50)" class="denom-chip py-2.5 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">50</button>
-                <button type="button" data-denom="100" onclick="toggleDenomChip('edit', 100)" class="denom-chip py-2.5 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">100</button>
-                <button type="button" data-denom="200" onclick="toggleDenomChip('edit', 200)" class="denom-chip py-2.5 rounded-xl border border-current/20 bg-current/5 font-black text-xs tabular-nums transition">200</button>
+                <button type="button" data-denom="10" onclick="toggleDenomChip('edit', 10)" class="denom-chip py-2.5 rounded-xl border border-amber-500/30 bg-black/15 font-black text-xs tabular-nums transition">10</button>
+                <button type="button" data-denom="20" onclick="toggleDenomChip('edit', 20)" class="denom-chip py-2.5 rounded-xl border border-amber-500/30 bg-black/15 font-black text-xs tabular-nums transition">20</button>
+                <button type="button" data-denom="50" onclick="toggleDenomChip('edit', 50)" class="denom-chip py-2.5 rounded-xl border border-amber-500/30 bg-black/15 font-black text-xs tabular-nums transition">50</button>
+                <button type="button" data-denom="100" onclick="toggleDenomChip('edit', 100)" class="denom-chip py-2.5 rounded-xl border border-amber-500/30 bg-black/15 font-black text-xs tabular-nums transition">100</button>
+                <button type="button" data-denom="200" onclick="toggleDenomChip('edit', 200)" class="denom-chip py-2.5 rounded-xl border border-amber-500/30 bg-black/15 font-black text-xs tabular-nums transition">200</button>
             </div>
 
             <div class="mb-4">
@@ -759,58 +824,57 @@
             </div>
 
             <label class="flex items-center gap-2 text-xs font-bold mb-5 cursor-pointer">
-                <input type="checkbox" id="preserveCompletedOnDenomChange" checked class="rounded accent-emerald-500">
-                <span>الحفاظ على المبلغ المدخر سابقاً كخانة مكتملة</span>
+                <input type="checkbox" id="preserveCompletedOnDenomChange" checked class="rounded accent-amber-500">
+                <span>الحفاظ على المبلغ المدخر سابقاً كخانات مكتملة</span>
             </label>
 
             <div class="flex gap-2">
-                <button type="button" onclick="applyUpdatedDenominations()" class="flex-1 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition">
+                <button type="button" onclick="applyUpdatedDenominations()" class="btn-emerald-solid flex-1 py-3 rounded-2xl font-black text-sm transition">
                     تطبيق الفئات الجديدة ✓
                 </button>
-                <button type="button" onclick="closeModal('editDenominationsModal')" class="px-4 py-3 rounded-2xl bg-current/10 font-bold text-sm">
+                <button type="button" onclick="closeModal('editDenominationsModal')" class="btn-subtle-surface px-4 py-3 rounded-2xl font-bold text-sm">
                     إلغاء
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: Quick Edit Owner Name -->
+    <!-- نافذة تعديل اسم صاحب الحصالة -->
     <div id="editNameModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-[380px] rounded-3xl p-6 shadow-2xl border border-white/10" style="background: var(--bg-card-solid); color: var(--text-primary);">
+        <div class="modal-card w-full max-w-[380px] rounded-3xl p-6 shadow-2xl">
             <h3 class="text-base font-black mb-3">✏️ تعديل اسم صاحب الحصالة</h3>
             <input type="text" id="quickOwnerInput" class="w-full px-4 py-3 rounded-2xl bg-black/15 border border-current/15 font-bold mb-4 focus:outline-none">
             <div class="flex gap-2">
-                <button type="button" onclick="saveQuickOwnerName()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">حفظ</button>
-                <button type="button" onclick="closeModal('editNameModal')" class="px-4 py-2.5 rounded-xl bg-current/10 font-bold text-sm">إلغاء</button>
+                <button type="button" onclick="saveQuickOwnerName()" class="btn-primary-amber flex-1 py-2.5 rounded-xl font-extrabold text-sm">حفظ</button>
+                <button type="button" onclick="closeModal('editNameModal')" class="btn-subtle-surface px-4 py-2.5 rounded-xl font-bold text-sm">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: Confirmation Dialog -->
+    <!-- نافذة تأكيد الإجراءات -->
     <div id="confirmDialogModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-[380px] rounded-3xl p-6 shadow-2xl border border-white/10 text-center" style="background: var(--bg-card-solid); color: var(--text-primary);">
+        <div class="modal-card w-full max-w-[380px] rounded-3xl p-6 shadow-2xl text-center">
             <div class="text-4xl mb-2">⚠️</div>
             <h3 id="confirmDialogTitle" class="text-base font-black mb-1">تأكيد الإجراء</h3>
             <p id="confirmDialogMsg" class="text-xs opacity-75 mb-5">هل أنت متأكد؟</p>
             <div class="flex gap-2">
                 <button type="button" id="confirmDialogYesBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-extrabold text-sm">نعم، متأكد</button>
-                <button type="button" onclick="closeModal('confirmDialogModal')" class="flex-1 py-2.5 rounded-xl bg-current/10 font-bold text-sm">إلغاء</button>
+                <button type="button" onclick="closeModal('confirmDialogModal')" class="btn-subtle-surface flex-1 py-2.5 rounded-xl font-bold text-sm">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification -->
+    <!-- شريط الإشعارات العائم -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white border border-amber-500/30 shadow-2xl text-xs font-extrabold flex items-center gap-2 whitespace-nowrap">
         <span id="toastIcon">✨</span>
         <span id="toastText">تم بنجاح</span>
     </div>
 
     <script>
-        // All supported denominations (10, 20, 50, 100, 200)
+        /* الثوابت وحالة التطبيق المحفوظة محلياً */
         const ALL_ALLOWED_DENOMINATIONS = [10, 20, 50, 100, 200];
-        // Default challenge uses all 5 denominations
         const DEFAULT_DENOMINATIONS = [10, 20, 50, 100, 200];
-        const STORAGE_KEY = 'fintech_savings_app_v6_all_denoms';
+        const STORAGE_KEY = 'fintech_savings_app_v8_webview_ready';
 
         let state = {
             theme: 'midnight',
@@ -827,7 +891,7 @@
         let activeDetailCellId = null;
         let toastTimer = null;
 
-        // Web Audio Sound Effects Engine
+        /* محرك المؤثرات الصوتية عبر Web Audio API بدون ملفات صوتية خارجية */
         const AudioEngine = {
             ctx: null,
             init() {
@@ -904,6 +968,7 @@
             } catch (e) {}
         }
 
+        /* تنقية الفئات المختارة والتأكد من اقتصارها على القيم المسموحة (10، 20، 50، 100، 200) */
         function sanitizeDenominations(denoms) {
             const valid = Array.isArray(denoms)
                 ? [...new Set(denoms.map(Number).filter(n => ALL_ALLOWED_DENOMINATIONS.includes(n)))]
@@ -919,14 +984,13 @@
             return Math.round(Math.max(minTarget, Number(targetAmount) || 10000) / smallest) * smallest;
         }
 
-        // Balanced Grid Generator guaranteeing representation across chosen denominations
+        /* توليد مصفوفة فئات الخانات لتطابق الهدف المالي بدقة */
         function generateDenominationsGrid(targetAmount, denoms, mode = 'shuffled') {
             const allowed = sanitizeDenominations(denoms);
             const smallest = allowed[0];
             let remaining = Math.max(smallest, Math.round(targetAmount / smallest) * smallest);
             const cells = [];
 
-            // Seed one of each selected denomination if total target comfortably supports it
             const sumOfAll = allowed.reduce((a, b) => a + b, 0);
             if (remaining >= sumOfAll * 2) {
                 allowed.forEach(d => {
@@ -960,7 +1024,7 @@
             const amounts = generateDenominationsGrid(targetAmount, denoms, 'shuffled');
             return {
                 id: 'default_10k_egp',
-                title: 'تحدي الـ 10,000 ج.م (10 - 200)',
+                title: 'تحدي الـ 10,000 ج.م',
                 ownerName: 'لارين',
                 currency: 'ج.م',
                 targetAmount,
@@ -977,9 +1041,9 @@
         }
 
         function loadAppState() {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-                try {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.challenges) && parsed.challenges.length > 0) {
                         state = { ...state, ...parsed };
@@ -993,8 +1057,8 @@
                         });
                         return;
                     }
-                } catch (e) {}
-            }
+                }
+            } catch (e) {}
             state.challenges = [createDefaultChallenge()];
             state.activeChallengeId = 'default_10k_egp';
             saveAppState();
@@ -1076,7 +1140,7 @@
 
         function updateInstantModeUI() {
             document.getElementById('instantModeIcon').textContent = state.instantMode ? '⚡' : '📝';
-            document.getElementById('instantModeLabel').textContent = state.instantMode ? 'فوري' : 'تأكيد';
+            document.getElementById('instantModeLabel').textContent = state.instantMode ? 'إيداع فوري' : 'تأكيد ذكي';
         }
 
         function switchTab(tabName) {
@@ -1084,12 +1148,12 @@
             document.getElementById(`tab-${tabName}`).classList.add('active');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-amber-400', 'opacity-100');
+                btn.classList.remove('active-nav');
                 btn.classList.add('opacity-60');
             });
             const activeBtn = document.getElementById(`nav-${tabName}`);
             if (activeBtn) {
-                activeBtn.classList.add('text-amber-400', 'opacity-100');
+                activeBtn.classList.add('active-nav');
                 activeBtn.classList.remove('opacity-60');
             }
 
@@ -1125,6 +1189,7 @@
             return '🌱 مدخر مبتدئ';
         }
 
+        /* تحديث أزرار الفلترة ديناميكياً لتشمل الفئات النشطة في الحصالة */
         function renderFilterPills(ch) {
             const container = document.getElementById('filterPillsContainer');
             const denoms = getChallengeDenominations(ch);
@@ -1260,7 +1325,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.id = `cell-box-${cell.id}`;
-                btn.className = `saving-cell ${cell.completed ? 'completed' : ''} rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center shadow-sm cursor-pointer min-h-[62px]`;
+                btn.className = `saving-cell ${cell.completed ? 'completed' : ''} rounded-2xl py-2.5 px-1 flex-col shadow-sm cursor-pointer min-h-[62px]`;
 
                 const shortDate = cell.completed ? formatShortCellDate(cell.date) : '';
 
@@ -1651,7 +1716,7 @@
                             <p class="text-[10px] text-amber-400 font-bold mt-0.5">الفئات: ${denomsText} ${ch.currency}</p>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            ${!isCurrent ? `<button type="button" onclick="activateChallenge('${ch.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">فتح</button>` : ''}
+                            ${!isCurrent ? `<button type="button" onclick="activateChallenge('${ch.id}')" class="btn-emerald-solid px-2.5 py-1.5 rounded-xl font-extrabold text-xs">فتح</button>` : ''}
                             ${state.challenges.length > 1 ? `<button type="button" onclick="deleteChallenge('${ch.id}')" class="p-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs">🗑️</button>` : ''}
                         </div>
                     </div>
@@ -1756,6 +1821,7 @@
             showToast('🚀', `تم إنشاء "${title}" بفئات ${chosenDenoms.join('، ')} ${currency}`);
         }
 
+        /* رسم بطاقة الإنجاز للمشاركة عبر Canvas */
         function drawShareCard() {
             const canvas = document.getElementById('shareCardCanvas');
             if (!canvas) return;
